@@ -1,0 +1,468 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+<meta name="referrer" content="no-referrer"/>
+<title>茶叶商品笔记灵感库</title>
+<style>
+:root {
+  --primary: #d0021b;
+  --primary-soft: #fff1f1;
+  --accent: #ff6b6b;
+  --bg: #ffffff;
+  --bg-soft: #ffffff;
+  --text: #1e293b;
+  --text-soft: #64748b;
+  --border: #ffe3e3;
+  --radius: 12px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; }
+body { line-height: 1.55; -webkit-font-smoothing: antialiased; }
+
+.container { max-width: 1200px; margin: 0 auto; padding: 16px; }
+
+/* Header */
+.header {
+  text-align: center;
+  padding: 28px 16px 18px;
+  background: linear-gradient(135deg, #fff1f1 0%, #fffafa 100%);
+  border-radius: 16px;
+  margin-bottom: 16px;
+}
+.header h1 {
+  font-size: 28px;
+  color: var(--primary);
+  margin-bottom: 6px;
+  letter-spacing: 2px;
+}
+.header .subtitle { color: var(--text-soft); font-size: 13px; }
+.header .meta-banner {
+  display: inline-block;
+  background: #fff1f1;
+  border: 1px solid #ffcccc;
+  color: #b3252f;
+  padding: 6px 14px;
+  margin-top: 12px;
+  border-radius: 999px;
+  font-size: 12px;
+}
+
+/* Hot Section */
+.hot-section {
+  background: linear-gradient(135deg, #fff1f1 0%, #fffafa 100%);
+  border: 1px solid #ffcccc;
+  border-radius: var(--radius);
+  padding: 18px;
+  margin-bottom: 20px;
+}
+.hot-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #b3252f;
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.hot-subtitle {
+  font-size: 12px;
+  color: var(--text-soft);
+  margin-bottom: 12px;
+}
+.hot-row { display: flex; gap: 16px; flex-wrap: wrap; }
+.hot-col { flex: 1 1 280px; min-width: 0; }
+.hot-col h3 {
+  font-size: 13px;
+  color: #888;
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+
+/* 热点词云 */
+.kw-cloud { display: flex; flex-wrap: wrap; gap: 6px; }
+.kw-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  background: #fff;
+  border: 1px solid #ffcccc;
+  color: #555;
+  cursor: default;
+}
+.kw-chip.up { border-color: #ff6b6b; color: #d0021b; font-weight: 500; }
+.kw-chip.up-strong { background: #d0021b; color: #fff; border-color: #d0021b; font-weight: 600; }
+.kw-chip .arrow { font-size: 10px; }
+
+/* 热点笔记榜（横向滚动 + 大卡 + 完整标题） */
+.hot-notes-row { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 8px; scroll-snap-type: x mandatory; }
+.hot-notes-row::-webkit-scrollbar { height: 6px; }
+.hot-notes-row::-webkit-scrollbar-track { background: #ffe3e3; border-radius: 3px; }
+.hot-notes-row::-webkit-scrollbar-thumb { background: #ff6b6b; border-radius: 3px; }
+.hot-note-card {
+  flex: 0 0 150px;
+  scroll-snap-align: start;
+  background: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  text-decoration: none;
+  color: inherit;
+  transition: transform .15s;
+  display: flex;
+  flex-direction: column;
+}
+.hot-note-card:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(255,107,53,.15); }
+.hot-note-cover {
+  width: 100%;
+  aspect-ratio: 3/4;
+  background: #f5f5f5 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 24 24' fill='none' stroke='%23ccc' stroke-width='2'%3E%3Crect x='3' y='3' width='18' height='18' rx='2'/%3E%3Ccircle cx='8.5' cy='8.5' r='1.5'/%3E%3Cpath d='M21 15l-5-5L5 21'/%3E%3C/svg%3E") center/30px no-repeat;
+  object-fit: cover;
+  display: block;
+}
+.hot-note-title {
+  font-size: 12px;
+  padding: 8px 10px 10px;
+  line-height: 1.5;
+  color: #333;
+  word-break: break-all;
+  flex: 1;
+}
+
+/* Tabs */
+.tabs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 8px 0 12px;
+  position: sticky;
+  top: 0;
+  background: var(--bg);
+  z-index: 10;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 16px;
+}
+.tabs::-webkit-scrollbar { display: none; }
+.tab-btn {
+  flex: 0 0 auto;
+  padding: 8px 14px;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 13px;
+  color: var(--text-soft);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all .15s;
+}
+.tab-btn:hover { background: #f0f0f0; }
+.tab-btn.active {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+
+/* Note Grid */
+.note-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 12px;
+}
+@media (min-width: 768px) {
+  .note-grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
+}
+
+/* 加载更多按钮 */
+.load-more-wrap { text-align: center; padding: 24px 16px 8px; }
+.load-more-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 28px;
+  background: #fff;
+  border: 1px solid var(--primary);
+  color: var(--primary);
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all .15s;
+}
+.load-more-btn:hover { background: var(--primary); color: #fff; }
+.load-more-btn:disabled { opacity: .4; cursor: not-allowed; background: #f5f5f5; border-color: #ddd; color: #999; }
+.load-more-hint { color: var(--text-soft); font-size: 12px; margin-top: 8px; }
+.note-card {
+  background: #fff;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  transition: transform .15s, box-shadow .15s;
+}
+.note-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(0,0,0,.08);
+}
+.note-cover {
+  width: 100%;
+  aspect-ratio: 3/4;
+  background: #f5f5f5 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 24 24' fill='none' stroke='%23ccc' stroke-width='1.5'%3E%3Crect x='3' y='3' width='18' height='18' rx='2'/%3E%3Ccircle cx='8.5' cy='8.5' r='1.5'/%3E%3Cpath d='M21 15l-5-5L5 21'/%3E%3C/svg%3E") center/40px no-repeat;
+  object-fit: cover;
+  display: block;
+  position: relative;
+}
+.note-type-badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 3px 7px;
+  border-radius: 999px;
+  font-size: 11px;
+  background: rgba(0,0,0,.55);
+  color: #fff;
+  backdrop-filter: blur(6px);
+}
+.note-body {
+  padding: 10px 12px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+.note-title {
+  font-size: 13px;
+  line-height: 1.45;
+  font-weight: 500;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.note-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--text-soft);
+  flex-wrap: wrap;
+}
+.note-meta .author { color: var(--primary); font-weight: 500; max-width: 100px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.note-meta .cat-tag {
+  background: var(--primary-soft);
+  color: var(--primary);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 10px;
+}
+.note-link {
+  margin-top: auto;
+  font-size: 11px;
+  color: var(--primary);
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+/* Empty */
+.empty {
+  text-align: center;
+  padding: 40px 16px;
+  color: var(--text-soft);
+  font-size: 13px;
+}
+
+/* Footer */
+.footer {
+  text-align: center;
+  padding: 24px 16px;
+  color: #aaa;
+  font-size: 11px;
+  margin-top: 24px;
+}
+</style>
+<script src="https://fe-static.xhscdn.com/data/cowork-uba-script/dist/uba-script.js?random=1792121338858216"></script></head>
+<body>
+<div class="container">
+
+  <header class="header">
+    <h1>🫖 茶叶商品笔记灵感库</h1>
+    <div class="subtitle">茶叶品类商家笔记 · 按类目浏览本期笔记</div>
+    <div class="meta-banner">📅 数据范围：2026-10-01 起 · 每周一刷新（最近更新 12月7日）</div>
+  </header>
+
+  <!-- 周度热点 -->
+  <section class="hot-section">
+    <div class="hot-title">🔥 本周热点 (11/30 - 12/06)</div>
+    <div class="hot-subtitle">捕捉茶叶赛道每周变化，及时调整内容方向</div>
+
+    <div class="hot-row">
+      <div class="hot-col">
+        <h3>📈 热度上升关键词</h3>
+        <div class="kw-cloud" id="kw-cloud"></div>
+      </div>
+      <div class="hot-col" style="flex:1 1 560px;">
+        <h3>🏆 本周成交 TOP 笔记</h3>
+        <div class="hot-notes-row" id="hot-notes-row"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tabs -->
+  <nav class="tabs" id="tabs"></nav>
+
+  <!-- Note Grid -->
+  <div id="note-grid-container"></div>
+
+  <footer class="footer">
+    数据来源：交易笔记宽表 · 双11关键词笔记（每周更新）· 茶叶类目<br/>
+    🫖 提示：以上案例按成交表现排序，封面/标题/创作角度均可作为内容选题参考
+  </footer>
+</div>
+
+<script>
+const TAB_CONFIG = [{"key":"all","label":"🫖 全部","color":"#1f6e54"},{"key":"tea","label":"🍵 纯茶","color":"#2f7d5c"},{"key":"herbal","label":"🌿 养生茶饮","color":"#6a994e"}];
+const NOTES_BY_TAB = {"tea":[{"note_id":"6adcb303000000002c035fa5","note_type":"2","note_title":"双十一购物狂欢节！马头岩💰9付邮直接喝","author_nickname":"山中佳茗茶坊","shop_name":"山中佳茗茶坊的店","second_category_name":"乌龙茶","first_category_name":"茶","deal_gmv":387.0,"first_file_id":"1040g2sg326n6tadq58eg4a5iep5etcarr6u3n08"},{"note_id":"6ae06be60000000027022266","note_type":"2","note_title":"后宫争宠的秘密原来是它！！！！","author_nickname":"向往一杯","shop_name":"向往一杯的店","second_category_name":"代用/花草/水果/再加工茶","first_category_name":"茶","deal_gmv":387.0,"first_file_id":"1040g008326qdm6j74a405pvrh1a1jv4qveg7ac0"},{"note_id":"6aec62e7000000000b023387","note_type":"2","note_title":"雪片双十一回归，错过等一年","author_nickname":"颐之","shop_name":"颐之的店","second_category_name":"乌龙茶","first_category_name":"茶","deal_gmv":385.0,"first_file_id":"spectrum/1040g34o3276gs7tc6a105o9obb40j9i38j5caig"},{"note_id":"6ad86fb3000000002403d38c","note_type":"1","note_title":"别问双十一买什么❗️6款滇红试饮先试再说","author_nickname":"凤牌 茶叶","shop_name":"凤牌 茶叶旗舰店","second_category_name":"红茶","first_category_name":"茶","deal_gmv":369.0,"first_file_id":"spectrum/1040g0k0326j1oo0bkc00445bl53rem775ljcr60"},{"note_id":"6af15dba00000000350224b5","note_type":"2","note_title":"双十一的三宝扎，最后两天，品质好，价优！","author_nickname":"梁小姐","shop_name":"梁小姐的店","second_category_name":"代用/花草/水果/再加工茶","first_category_name":"茶","deal_gmv":362.0,"first_file_id":"1040g008327b68u3670104a682jtm38v8q8uhnfo"},{"note_id":"6adca739000000003102c2e9","note_type":"2","note_title":"断片性价比更高，只是翻晒断了而已，价格美丽","author_nickname":"小影","shop_name":"小影的店","second_category_name":"代用/花草/水果/再加工茶","first_category_name":"茶","deal_gmv":362.0,"first_file_id":"1040g008326m20atb4c0g49pk14sujq83aga76bo"},{"note_id":"6ad5937200000000310010e3","note_type":"1","note_title":"这个钛杯也太好用了！仅限双十一！199💰","author_nickname":"几澄","shop_name":"几澄旗舰店","second_category_name":"黑茶","first_category_name":"茶","deal_gmv":361.0,"first_file_id":"notes_pre_post/1040g3k0326g8enb0l6005o0vqhs09fpbl4jp7v8"},{"note_id":"6aef2cde000000001200ad76","note_type":"1","note_title":"双十一活动🔥💰49武夷岩茶任选6款大分量！","author_nickname":"御涧青山茶坊","shop_name":"御涧青山茶坊的店","second_category_name":"乌龙茶","first_category_name":"茶","deal_gmv":352.0,"first_file_id":"notes_pre_post/1040g3k032798c8o0n0005n1kapr185uj51f3d20"},{"note_id":"6adad22f000000002d006e20","note_type":"1","note_title":"岩茶有奖竞猜🧧福利不用等到双11","author_nickname":"风岩风语","shop_name":"风岩风语的店","second_category_name":"乌龙茶","first_category_name":"茶","deal_gmv":347.0,"first_file_id":"notes_pre_post/1040g3k8326lanrqc44a04a6nv8ie62v98vif5j0"},{"note_id":"6aedeec9000000002a0107f6","note_type":"2","note_title":"是买茶清单，也是年度工作汇报！","author_nickname":"blu在喝茶","shop_name":"雲鹤黄茶的店","second_category_name":"黄茶","first_category_name":"茶","deal_gmv":347.0,"first_file_id":"spectrum/1040g0k0327813ceu6c0040p31fkl4iqnocfn3fg"},{"note_id":"6aeda95b0000000028020a8c","note_type":"2","note_title":"双十一这样买冷泡茶不烧心🫰🏻拍1发17","author_nickname":"乐品乐茶LeTea","shop_name":"乐品乐茶旗舰店","second_category_name":"代用/花草/水果/再加工茶","first_category_name":"茶","deal_gmv":335.0,"first_file_id":"spectrum/1040g0k03277oqmb3me005qh6dpui1502ke8n1qo"},{"note_id":"6ad20394000000001b03069c","note_type":"2","note_title":"双11骨折好价！上新囤茶清单","author_nickname":"醒醒来喝茶","shop_name":"醒醒来喝茶的店","second_category_name":"红茶","first_category_name":"茶","deal_gmv":334.0,"first_file_id":"1040g008326coummj50004a4r3pifngu7imfuppg"},{"note_id":"6af160be000000003601368a","note_type":"1","note_title":"一味秋 双十一福利价 高级桂花红茶","author_nickname":"二蛋Tea","shop_name":"二蛋Tea的店","second_category_name":"代用/花草/水果/再加工茶","first_category_name":"茶","deal_gmv":330.0,"first_file_id":"notes_pre_post/1040g3k0327b4d89176005ofq67ek1jc2inc53so"},{"note_id":"6acee07a000000001a02022e","note_type":"2","note_title":"今年双十一的引流款陈皮，不赚钱，只引流","author_nickname":"小影","shop_name":"小影的店","second_category_name":"代用/花草/水果/再加工茶","first_category_name":"茶","deal_gmv":326.0,"first_file_id":"1040g0083268pfs6i4c0049pk14sujq83edok3b8"},{"note_id":"6aca2e3b00000000010093a6","note_type":"2","note_title":"双11大促首场！看看都有哪些好喝又好玩的茶","author_nickname":"皮皮滴的宝藏茶","shop_name":"皮皮滴的宝藏茶的店","second_category_name":"白茶","first_category_name":"茶","deal_gmv":325.0,"first_file_id":"1040g00832651bi3qke305ohulic8c9mtadtg1no"},{"note_id":"6ae474dc0000000006021a9a","note_type":"2","note_title":"一支中国红 | 三种风味表达","author_nickname":"藏兜里","shop_name":"藏兜里的店","second_category_name":"红茶","first_category_name":"茶","deal_gmv":321.0,"first_file_id":"spectrum/1040g0k0326upfc0lmc005nlg6h1083pnquk4hug"},{"note_id":"6acc39b20000000014032936","note_type":"1","note_title":"双十一必囤！Whittard茶叶低至55折‼️","author_nickname":"WHITTARD","shop_name":"WHITTARD的店","second_category_name":"红茶","first_category_name":"茶","deal_gmv":319.0,"first_file_id":"1040g00832673kqf2l0005pooj3bne3t0s6bddso"},{"note_id":"6ace215e000000001402d65b","note_type":"2","note_title":"双11好茶抢先看！惊喜层层加码！","author_nickname":"醒醒来喝茶","shop_name":"醒醒来喝茶的店","second_category_name":"乌龙茶","first_category_name":"茶","deal_gmv":318.0,"first_file_id":"1040g0083268vhkvt4q004a4r3pifngu75ot9bqg"},{"note_id":"6ae17e0500000000270221d0","note_type":"2","note_title":"今年双十一的引流款，不计成本，只为流量","author_nickname":"小影","shop_name":"小影的店","second_category_name":"代用/花草/水果/再加工茶","first_category_name":"茶","deal_gmv":317.0,"first_file_id":"1040g008326rsnjlj440049pk14sujq8358ldtco"},{"note_id":"6ae1f582000000002802e7d0","note_type":"2","note_title":"秋燥口干｜帮孩子养足津液才管用","author_nickname":"阿柚","shop_name":"二十四食养的店","second_category_name":"代用/花草/水果/再加工茶","first_category_name":"茶","deal_gmv":299.0,"first_file_id":"1040g2sg326sbe93e50e05qb79e6to29bd7nljoo"},{"note_id":"6af29f4c000000001b01f6df","note_type":"1","note_title":"梅核气，喝21天化橘红茶真🐮","author_nickname":"余生","shop_name":"谯草阁的店","second_category_name":"代用/花草/水果/再加工茶","first_category_name":"茶","deal_gmv":298.0,"first_file_id":"notes_pre_post/1040g3k0327ck2s8vmi705o7ttqvg95fdcrqsasg"},{"note_id":"6ac9e2bd000000001801be47","note_type":"1","note_title":" 口粮茶六堡茶遇11.11大促，性价比高上天","author_nickname":"茶小六日常分享","shop_name":"入行十年的茶小六的店","second_category_name":"黑茶","first_category_name":"茶","deal_gmv":285.0,"first_file_id":"notes_pre_post/1040g3k03264r5glekq005o6el0c09c1jh4jt6r8"},{"note_id":"6ae48abf000000002702de9f","note_type":"2","note_title":"这个价买到这些茶太值啦！双11囤茶不发愁！","author_nickname":"茶茶有道理","shop_name":"茶茶有道理的店","second_category_name":"代用/花草/水果/再加工茶","first_category_name":"茶","deal_gmv":274.0,"first_file_id":"1040g008326uru8ebn80048brhgvh5t6rfe7qssg"},{"note_id":"6adc8962000000003300b3bb","note_type":"1","note_title":"头采银针的第六年 老茶也有口粮价","author_nickname":"今朝茶集Catch","shop_name":"今朝茶集Catch的店","second_category_name":"白茶","first_category_name":"茶","deal_gmv":274.0,"first_file_id":"notes_pre_post/1040g3k0326n0d6e546505osolj39t16s536ti90"},{"note_id":"6ae04e68000000001500ad5b","note_type":"1","note_title":"不知春斋双十一囤茶季，明日正式开启！","author_nickname":"草木君不知春斋","shop_name":"草木君不知春斋旗舰店","second_category_name":"乌龙茶","first_category_name":"茶","deal_gmv":261.0,"first_file_id":"notes_pre_post/1040g3k0326qnpanq4c704a6s2oq6nlug5r78d9o"},{"note_id":"6ad0c7bb000000001c01fb40","note_type":"2","note_title":"这个双11我强的可怕！芋泥熟茶！你敢信？？？","author_nickname":"皮皮滴的宝藏茶","shop_name":"皮皮滴的宝藏茶的店","second_category_name":"普洱","first_category_name":"茶","deal_gmv":258.0,"first_file_id":"1040g008326cohbshke105ohulic8c9mtnll6rto"},{"note_id":"6acc96a20000000018038f14","note_type":"2","note_title":"我的第一个六堡专场，中茶来了！","author_nickname":"blu在喝茶","shop_name":"中茶旗舰店","second_category_name":"黑茶","first_category_name":"茶","deal_gmv":254.0,"first_file_id":"spectrum/1040g0k03267f85s9440040p31fkl4iqnjq7lp0g"},{"note_id":"6ae2eb8c000000001d00162c","note_type":"1","note_title":"天青色焖茶壶少量补货，速来❗️❗️❗️","author_nickname":"Ucha好喝日记","shop_name":"Ucha的店","second_category_name":"其他茶叶","first_category_name":"茶","deal_gmv":243.0,"first_file_id":"notes_pre_post/1040g3k0326t973ogl0005ob2eik7v0u0usat5u8"},{"note_id":"6aed494e0000000024030dbb","note_type":"1","note_title":"就也挺突然的，双11黑巧卖光啦🥲","author_nickname":"几澄","shop_name":"几澄旗舰店","second_category_name":"白茶","first_category_name":"茶","deal_gmv":240.0,"first_file_id":"notes_pre_post/1040g3k03277ddcea7g005o0vqhs09fpbvp3dtp0"},{"note_id":"6aeaad5f000000000602e653","note_type":"1","note_title":"苹果🍎烤了个冬瓜！！台湾特色风味","author_nickname":"向往一杯","shop_name":"向往一杯的店","second_category_name":"代用/花草/水果/再加工茶","first_category_name":"茶","deal_gmv":237.0,"first_file_id":"1040g0083274ouhg86i005pvrh1a1jv4q52u8kf0"},{"note_id":"6ae082290000000020008316","note_type":"2","note_title":"如何一次性挑好六堡茶？双十一活动来咯！","author_nickname":"菁的茶世界","shop_name":"菁的茶世界的店","second_category_name":"黑茶","first_category_name":"茶","deal_gmv":233.0,"first_file_id":"1040g008326qu0b0cl00049n6c15du12ldtqfabo"},{"note_id":"6ad0922d000000001500301a","note_type":"2","note_title":"双11必囤的甜橙茶包！一天喝多十几杯水！","author_nickname":"CHALI阿茶","shop_name":"CHALI旗舰店","second_category_name":"代用/花草/水果/再加工茶","first_category_name":"茶","deal_gmv":228.0,"first_file_id":"1040g008326bc8qtf4e005p4h1qfn5884i30hado"},{"note_id":"6aec278e000000000e00e858","note_type":"1","note_title":"当我把早餐冰黑咖盖成热茶…","author_nickname":"Ucha好喝日记","shop_name":"Ucha的店","second_category_name":"其他茶叶","first_category_name":"茶","deal_gmv":228.0,"first_file_id":"notes_pre_post/1040g3k03276klq2fng005ob2eik7v0u0119o9a8"},{"note_id":"6ae440d0000000002500b607","note_type":"2","note_title":"蜜兰香的天花板，大庵古茶园双11捡漏福利！","author_nickname":"翔说茶（见晚茶业）","shop_name":"翔说茶（见晚茶业）的店","second_category_name":"乌龙茶","first_category_name":"茶","deal_gmv":221.0,"first_file_id":"spectrum/1040g34o326uivkqcmg1g5oncfjqnjqeirao8feg"},{"note_id":"6adaf8f10000000033029955","note_type":"2","note_title":"双十一购物车，这组7572是熟茶的\"划算担当\"","author_nickname":"大益茶叶","shop_name":"大益茶旗舰店","second_category_name":"普洱","first_category_name":"茶","deal_gmv":214.0,"first_file_id":"spectrum/1040g0k0326lh2g7l4c005p96f2pajeptm63qb1o"},{"note_id":"6adaf9340000000031037fc7","note_type":"2","note_title":"双十一囤口粮，两饼才是会算账的选择","author_nickname":"大益茶叶","shop_name":"大益茶旗舰店","second_category_name":"普洱","first_category_name":"茶","deal_gmv":213.0,"first_file_id":"spectrum/1040g34o326lh4l0a44105p96f2pajeptce96300"},{"note_id":"6ad595f00000000028026675","note_type":"1","note_title":"双11茶礼清单｜给🛒加点云南风味","author_nickname":"上山喝茶","shop_name":"上山喝茶旗舰店","second_category_name":"多品种茶叶礼盒","first_category_name":"茶","deal_gmv":210.0,"first_file_id":"spectrum/1040g34o326g84bg34a6g5ob3l2n0kvv2ttmc348"},{"note_id":"6aeda189000000002b01d70b","note_type":"1","note_title":"双十一买一送一来咯~","author_nickname":"谢谢茶器","shop_name":"谢谢茶器的店","second_category_name":"乌龙茶","first_category_name":"茶","deal_gmv":202.0,"first_file_id":"notes_pre_post/1040g3k83277n9jiqng7049cguct8lktm9enmlpg"},{"note_id":"6af30cb3000000002b02b752","note_type":"2","note_title":"双十一倒计时⏰ 99元一整套老白茶龙珠+焖壶","author_nickname":"啊徽接班记(福鼎白茶源头厂家)","shop_name":"啊徽接班记(福鼎白茶源头厂家)的店","second_category_name":"白茶","first_category_name":"茶","deal_gmv":199.0,"first_file_id":"1040g008327d0i50a78005ok90onoc6oppaf4e2g"},{"note_id":"6add794a000000003301cca5","note_type":"2","note_title":"董宇辉推荐的茉莉花茶，茶香四溢唇齿留香","author_nickname":"辉的严选","shop_name":"澜蓝好味道零食的店","second_category_name":"代用/花草/水果/再加工茶","first_category_name":"茶","deal_gmv":198.0,"first_file_id":"1040g008326nuujhclq6g5pn4vnf2ufrr7j6el40"},{"note_id":"6ac364ce0000000018005f18","note_type":"1","note_title":"后悔没早知道这个山楂陈皮水🍃太夯了吧","author_nickname":"秋秋爱喝茶","shop_name":"二十四食养的店","second_category_name":"代用/花草/水果/再加工茶","first_category_name":"茶","deal_gmv":197.0,"first_file_id":"1040g008325ucndnskq005q3r2eknato8adqih5g"},{"note_id":"6acce4e4000000001801082c","note_type":"1","note_title":"天天煮玉竹生津水，娃内熱🥵慢慢消了","author_nickname":"清润食补日记","shop_name":"二十四食养的店","second_category_name":"代用/花草/水果/再加工茶","first_category_name":"茶","deal_gmv":196.0,"first_file_id":"notes_pre_post/1040g3k03267p5r7rl0005q4ut18m9m89qd5ra10"},{"note_id":"6af0995a000000002b0385b5","note_type":"1","note_title":"双十一收官｜30年枞炭焙鸭屎香奶花，很值得！","author_nickname":"南旗茶叶","shop_name":"南旗茶叶旗舰店","second_category_name":"乌龙茶","first_category_name":"茶","deal_gmv":192.0,"first_file_id":"notes_pre_post/1040g3k0327ajobrf6c0g5og0edok10modc6d2ug"},{"note_id":"6adf28800000000018006a47","note_type":"2","note_title":"买茶送的纯钛杯太值了❗钛杯焖茶真好喝❗","author_nickname":"陆北茗","shop_name":"陆北茗的店","second_category_name":"白茶","first_category_name":"茶","deal_gmv":178.0,"first_file_id":"1040g008326phfqhu5q5g5p07dg7jheb7rj4e5r8"},{"note_id":"6ad069fc000000001c02f383","note_type":"1","note_title":"南食召双11 | 从本真好味备起，让丰盛先来","author_nickname":"南食召","shop_name":"南食召食品旗舰店","second_category_name":"代用/花草/水果/再加工茶","first_category_name":"茶","deal_gmv":176.0,"first_file_id":"spectrum/1040g34o326b5buot46105pbahpqo6ag7m4pm6hg"},{"note_id":"6ae33678000000000f024981","note_type":"2","note_title":"抄作业❗️看看茶友们双11都买了哪些宝贝！ 😇","author_nickname":"皮皮滴的宝藏茶","shop_name":"皮皮滴的宝藏茶的店","second_category_name":"普洱","first_category_name":"茶","deal_gmv":166.0,"first_file_id":"1040g2sg326tiatv850e05ohulic8c9mtjfnoh5g"},{"note_id":"6ac9af5a000000001b01ff92","note_type":"1","note_title":"高端老六堡茶遇上双11大促！价格也可爱～","author_nickname":"入行十年的茶小六","shop_name":"入行十年的茶小六的店","second_category_name":"黑茶","first_category_name":"茶","deal_gmv":166.0,"first_file_id":"notes_pre_post/1040g3k83264krtcal6004a63pufpie5lmj26338"},{"note_id":"6aeb28a0000000000402f26b","note_type":"2","note_title":"车间实拍｜酸枣仁熟茶，破壁才好出养分✨🌙","author_nickname":"皮皮滴的宝藏茶","shop_name":"皮皮滴的宝藏茶的店","second_category_name":"代用/花草/水果/再加工茶","first_category_name":"茶","deal_gmv":165.0,"first_file_id":"1040g2sg3275ap69rn6605ohulic8c9mtqab0q5g"},{"note_id":"6b12e5d0000000001b02ae72","note_type":"2","note_title":"宇辉双十一推荐新会陈皮","author_nickname":"与辉相伴","shop_name":"鹿恰商贸行的店","second_category_name":"代用/花草/水果/再加工茶","first_category_name":"茶","deal_gmv":160.0,"first_file_id":"1040g2sg328c4on23n8k05pp9nhq085hqv2v7uh0"},{"note_id":"6adb45d0000000002b00c6fb","note_type":"1","note_title":"终于和慢性咽炎和解了！","author_nickname":"余生","shop_name":"谯草阁的店","second_category_name":"代用/花草/水果/再加工茶","first_category_name":"茶","deal_gmv":159.0,"first_file_id":"notes_pre_post/1040g3k0326lqfm5kka005o7ttqvg95fd56huaig"},{"note_id":"6ac9deba000000001a028af4","note_type":"1","note_title":"听劝！喝滇红茶买凤牌的试饮","author_nickname":"凤牌 茶叶","shop_name":"凤牌 茶叶旗舰店","second_category_name":"红茶","first_category_name":"茶","deal_gmv":152.0,"first_file_id":"spectrum/1040g0k03264qggeh4400445bl53rem77rtgprr8"},{"note_id":"6ae84c09000000001a015a4c","note_type":"1","note_title":"六堡茶中的爱马仕！喝一口就沦陷～","author_nickname":"入行十年的茶小六","shop_name":"入行十年的茶小六的店","second_category_name":"黑茶","first_category_name":"茶","deal_gmv":149.0,"first_file_id":"1040g0083272hgm6n786g4a63pufpie5lir51580"},{"note_id":"6af3c4a7000000002b027ade","note_type":"2","note_title":"超值捡漏款，白水铁观音上架","author_nickname":"翔说茶（见晚茶业）","shop_name":"翔说茶（见晚茶业）的店","second_category_name":"乌龙茶","first_category_name":"茶","deal_gmv":148.0,"first_file_id":"spectrum/1040g34o327dnuhubmg105oncfjqnjqei1rotidg"},{"note_id":"6ae31b02000000001a0160ba","note_type":"2","note_title":"双十一引流款，东甲狗腩大红，一眼爱上❤️","author_nickname":"梁小姐","shop_name":"梁小姐的店","second_category_name":"代用/花草/水果/再加工茶","first_category_name":"茶","deal_gmv":146.0,"first_file_id":"1040g2sg326tf77r7kqs04a682jtm38v8oga9jr8"},{"note_id":"6af185a6000000002c01673d","note_type":"1","note_title":"气道高敏老ke嗽，多喝罗汉果橘红茶","author_nickname":"养生少女悦悦","shop_name":"胖大姐食记的店","second_category_name":"代用/花草/水果/再加工茶","first_category_name":"茶","deal_gmv":143.0,"first_file_id":"1040g008327bhpja8n8005qlbktrkob00nsus6d8"},{"note_id":"6af5751d000000001b01c464","note_type":"2","note_title":"单丛茶王冠军，堪称茶界“劳斯莱斯“","author_nickname":"翔说茶（见晚茶业）","shop_name":"翔说茶（见晚茶业）的店","second_category_name":"乌龙茶","first_category_name":"茶","deal_gmv":131.0,"first_file_id":"spectrum/1040g34o327fcnao5me105oncfjqnjqei8dtl540"},{"note_id":"6aefbbae000000000e00ebe7","note_type":"2","note_title":"曦瓜350品鉴装，活动到双十一结束。","author_nickname":"岩茶阿闽","shop_name":"岩茶阿闽的店","second_category_name":"乌龙茶","first_category_name":"茶","deal_gmv":121.0,"first_file_id":"1040g0083279pog91ng004ab8dttb8n1srhucqe8"},{"note_id":"6ad20c47000000001402df80","note_type":"1","note_title":"双十一活动来啦❗买茶送钛杯！","author_nickname":"陆北茗","shop_name":"陆北茗的店","second_category_name":"白茶","first_category_name":"茶","deal_gmv":116.0,"first_file_id":"1040g008326cq7cm85g6g5p07dg7jheb7dvbvr50"},{"note_id":"6ae7d2ea0000000016018e33","note_type":"1","note_title":"这片古树一年只出200斤紫芽茶，卖完真没了","author_nickname":"青与茶","shop_name":"青与茶的店","second_category_name":"白茶","first_category_name":"茶","deal_gmv":113.0,"first_file_id":"notes_pre_post/1040g3k032722jugc76005p2rkl4aagdb3itgpu8"},{"note_id":"6acdc4fc000000001c02e72a","note_type":"2","note_title":"年度福利｜福袋到底有什么‼️（通俗易懂版）","author_nickname":"drink木马逐风","shop_name":"木马逐风旗舰店","second_category_name":"代用/花草/水果/再加工茶","first_category_name":"茶","deal_gmv":111.0,"first_file_id":"1040g00832722bm6ln6005o5q33kg8pm4gf9rilo"},{"note_id":"6adb4f6800000000330184fb","note_type":"2","note_title":"双十一活动狗腩大红皮，深买且珍惜系列！","author_nickname":"梁小姐","shop_name":"梁小姐的店","second_category_name":"代用/花草/水果/再加工茶","first_category_name":"茶","deal_gmv":106.0,"first_file_id":"1040g2sg326lrk04rkq704a682jtm38v80v83sco"},{"note_id":"6ae9a989000000001a024737","note_type":"2","note_title":"双十一引流狗腩大红，且买且珍惜！","author_nickname":"梁小姐","shop_name":"梁小姐的店","second_category_name":"代用/花草/水果/再加工茶","first_category_name":"茶","deal_gmv":105.0,"first_file_id":"1040g0083273qaaem760g4a682jtm38v88h6knc0"},{"note_id":"6af68886000000002b03b960","note_type":"1","note_title":"罗汉果＋化橘红对慢性咽焱太友好","author_nickname":"秃头少女","shop_name":"谯草阁的店","second_category_name":"代用/花草/水果/再加工茶","first_category_name":"茶","deal_gmv":98.0,"first_file_id":"1040g008327f7p3lb6e605q475iv3dmf1cuondo0"},{"note_id":"6ae9af390000000016012c46","note_type":"1","note_title":"有痰黏喉咙，咳不出咽不下，化橘红泡水多喝","author_nickname":"秃头少女","shop_name":"谯草阁的店","second_category_name":"代用/花草/水果/再加工茶","first_category_name":"茶","deal_gmv":87.0,"first_file_id":"1040g0083273sqoscmad05q475iv3dmf10fg8ct8"},{"note_id":"6afa6d1d000000001b01ea25","note_type":"1","note_title":"入冬后，咽焱体质建议人手一杯🍵","author_nickname":"余生","shop_name":"谯草阁的店","second_category_name":"代用/花草/水果/再加工茶","first_category_name":"茶","deal_gmv":83.0,"first_file_id":"notes_pre_post/1040g3k8327k7um31ma8g5o7ttqvg95fd8a0oq5g"},{"note_id":"6b059d41000000002303c126","note_type":"2","note_title":"答应我！想喝茶又怕睡不着的都去试试这个！！","author_nickname":"皮皮滴的宝藏茶","shop_name":"皮皮滴的宝藏茶的店","second_category_name":"代用/花草/水果/再加工茶","first_category_name":"茶","deal_gmv":79.0,"first_file_id":"1040g008327v4v82jmq0g5ohulic8c9mtdo6tu3o"},{"note_id":"6aedb9a20000000012018ba6","note_type":"1","note_title":"二代狮头黄栀香 ｜ 如坠栀子花海","author_nickname":"颐之","shop_name":"颐之的店","second_category_name":"乌龙茶","first_category_name":"茶","deal_gmv":78.0,"first_file_id":"spectrum/1040g34o3277r04h9mac05o9obb40j9i3m2q4778"},{"note_id":"6af3d24b000000002b0295c1","note_type":"2","note_title":"爆款白水铁观音，双11活动捡漏价安排","author_nickname":"翔说茶（见晚茶业）","shop_name":"翔说茶（见晚茶业）的店","second_category_name":"乌龙茶","first_category_name":"茶","deal_gmv":76.0,"first_file_id":"spectrum/1040g34o327dphasv6a105oncfjqnjqeidtbjsl0"},{"note_id":"6b0feb49000000001f034eae","note_type":"2","note_title":"双十一返场，三宝扎，有它在妈妈不怕我上火","author_nickname":"梁小姐","shop_name":"梁小姐的店","second_category_name":"代用/花草/水果/再加工茶","first_category_name":"茶","deal_gmv":69.0,"first_file_id":"1040g2sg32897kfj876e04a682jtm38v8r7um2lo"},{"note_id":"6af69b81000000001803b10d","note_type":"1","note_title":"慢性咽焱，化橘红➕罗汉果真的有用❗","author_nickname":"努力的打工人","shop_name":"谯草阁的店","second_category_name":"代用/花草/水果/再加工茶","first_category_name":"茶","deal_gmv":69.0,"first_file_id":"1040g2sg327geqm2d6q3g5q475jq6ra7hmgqkcng"},{"note_id":"6af3e620000000002a029d87","note_type":"1","note_title":"也就喝了15天橘红➕罗汉，喉黏🥵居然不见","author_nickname":"努力的打工人","shop_name":"谯草阁的店","second_category_name":"代用/花草/水果/再加工茶","first_category_name":"茶","deal_gmv":68.0,"first_file_id":"1040g008327cnrhm1762g5q475jq6ra7hfbto230"},{"note_id":"6ae2db84000000003b005ce3","note_type":"1","note_title":"朝花夕拾的兰花香，一试便知！","author_nickname":"草木君不知春斋","shop_name":"草木君不知春斋旗舰店","second_category_name":"乌龙茶","first_category_name":"茶","deal_gmv":67.0,"first_file_id":"1040g2sg326t7gi4nka704a6s2oq6nluge5fcv0o"},{"note_id":"6ad201b6000000001a0291d8","note_type":"2","note_title":"嚯❗️丁工双十一囤茶攻略，怎么买更划算","author_nickname":"丁工茶记","shop_name":"丁工茶记旗舰店","second_category_name":"代用/花草/水果/再加工茶","first_category_name":"茶","deal_gmv":66.0,"first_file_id":"spectrum/1040g0k0326cou3t046005n2pj9e7clo8709atno"},{"note_id":"6b07d0730000000018025bbf","note_type":"2","note_title":"双十一的返场款，东甲狗腩大红，美美哒","author_nickname":"梁小姐","shop_name":"梁小姐的店","second_category_name":"代用/花草/水果/再加工茶","first_category_name":"茶","deal_gmv":63.0,"first_file_id":"1040g2sg3281acmb670704a682jtm38v81hik1oo"},{"note_id":"6adb5271000000002c01158a","note_type":"2","note_title":"这么特别的桂花茶又来啦！！！！","author_nickname":"blu在喝茶","shop_name":"雲鹤黄茶的店","second_category_name":"黄茶","first_category_name":"茶","deal_gmv":58.0,"first_file_id":"spectrum/1040g0k0326lrlu3e440040p31fkl4iqnrv5ibjo"},{"note_id":"6ad01146000000001402d405","note_type":"2","note_title":"六堡党冲！四款老茶，双11期间价格更可爱","author_nickname":"入行十年的茶小六","shop_name":"入行十年的茶小六的店","second_category_name":"黑茶","first_category_name":"茶","deal_gmv":51.0,"first_file_id":"1040g008326arljrbl65g4a63pufpie5luddm9g0"},{"note_id":"6ae9af890000000003005d9f","note_type":"1","note_title":"反复喉咙咽炎，后悔没早点发现这杯茶！\n","author_nickname":"努力的打工人","shop_name":"谯草阁的店","second_category_name":"代用/花草/水果/再加工茶","first_category_name":"茶","deal_gmv":43.0,"first_file_id":"1040g0083273sstukmq205q475jq6ra7h0rs4cqo"},{"note_id":"6af93229000000002b025dd5","note_type":"1","note_title":"谁懂啊😭！不到30块拿下云南12款顶级风味！","author_nickname":"只喝茶🍃","shop_name":"只喝茶🍃的店","second_category_name":"红茶","first_category_name":"茶","deal_gmv":42.0,"first_file_id":"notes_pre_post/1040g3k0327j1hj6g78005nlgl9rg8aj2jnt2mq8"},{"note_id":"6af5a24d000000002303f833","note_type":"2","note_title":"喝福鼎白茶送1.5升钛壶钛杯","author_nickname":"陈小二的茶仓","shop_name":"陈小二的茶仓的店","second_category_name":"代用/花草/水果/再加工茶","first_category_name":"茶","deal_gmv":13.0,"first_file_id":"spectrum/1040g34o327fi8iv96a105p2i88qahdqdb9tka78"},{"note_id":"6ae6e08a0000000019002c80","note_type":"2","note_title":"11.6日钛壶上新，双十一活动组合送“钛壶”","author_nickname":"阿泉的茶","shop_name":"阿泉的茶的店","second_category_name":"绿茶","first_category_name":"茶","deal_gmv":12.0,"first_file_id":"spectrum/1040g0k0327154j4img005p6cmobiov9hsl85cuo"},{"note_id":"6aeed9bb000000000e027b45","note_type":"2","note_title":"老红糖太好喝了，天天复购！双11快结束喽。","author_nickname":"茶东鸽云南古树茶","shop_name":"茶东鸽云南古树茶的店","second_category_name":"普洱","first_category_name":"茶","deal_gmv":11.0,"first_file_id":"1040g2sg3277stb17n6005od9s1mk0of4vmmrct8"},{"note_id":"6af5c696000000002a039f3f","note_type":"2","note_title":"双11茶友复购爆火！适合冬天焖着喝的茶🍵","author_nickname":"皮皮滴的宝藏茶","shop_name":"皮皮滴的宝藏茶的店","second_category_name":"代用/花草/水果/再加工茶","first_category_name":"茶","deal_gmv":8.0,"first_file_id":"1040g2sg327fmefeln0e05ohulic8c9mt82c8910"},{"note_id":"6ae47f2c000000000e0259c1","note_type":"2","note_title":"深山古树红茶，一口喝出蜜桃香 ","author_nickname":"鹏哥甄选茶界","shop_name":"鹏哥甄选茶界的店","second_category_name":"红茶","first_category_name":"茶","deal_gmv":4.0,"first_file_id":"spectrum/1040g0k0326uqnffome005q7m1v2ttel3rl7v940"}],"herbal":[{"note_id":"6adc747a00000000320175e1","note_type":"1","note_title":"如果你舌头也这样，都直接去喝！","author_nickname":"等一个晴天","shop_name":"姮好优选的店","second_category_name":"养生茶","first_category_name":"传统滋补营养品","deal_gmv":385.0,"first_file_id":"notes_pre_post/1040g3k8326u9j0tdm6e05q8ap4qcj3epvgl0mj0"},{"note_id":"6aedc088000000002b01cb11","note_type":"1","note_title":"双十一囤养生茶，这一盒尝遍市面大热配方！","author_nickname":"时之令|茶掌柜","shop_name":"时之令的店","second_category_name":"养生茶","first_category_name":"传统滋补营养品","deal_gmv":356.0,"first_file_id":"notes_pre_post/1040g3k03277rm1k87g3g5qh0qf60g900avhtha8"},{"note_id":"6ad1ba40000000001a027d66","note_type":"2","note_title":"上架仅10天🔥被疯狂囤货，酸甜界天花板","author_nickname":"乐尔茶彼","shop_name":"乐尔茶彼的店","second_category_name":"养生茶","first_category_name":"传统滋补营养品","deal_gmv":342.0,"first_file_id":"1040g2sg326cftdnol67g5o9n4ol0jpiaesn42po"},{"note_id":"6ad222580000000015010010","note_type":"1","note_title":"终于懂了！苹果黄芪水，气色是日常养出来的","author_nickname":"骄慕","shop_name":"骄慕旗舰店","second_category_name":"养生茶","first_category_name":"传统滋补营养品","deal_gmv":293.0,"first_file_id":"spectrum/1040g0k0326css1454a005o5gdcf08iqvars3u1o"},{"note_id":"6af312050000000026025ea6","note_type":"1","note_title":"为啥一喝蒲公英茶，内🔥熱就从88%到18%了","author_nickname":"渡野食养记","shop_name":"渡野茶记的店","second_category_name":"养生茶","first_category_name":"传统滋补营养品","deal_gmv":205.0,"first_file_id":"1040g008327cf7ici6e405qn9fvq18m018bq5qkg"},{"note_id":"6ad9d4fe000000002c015c4b","note_type":"1","note_title":"🌿新品揭秘｜透，让素颜的底气满满撑起来","author_nickname":"南京中医药大学科技园","shop_name":"南京中医药大学科技园旗舰店","second_category_name":"养生茶","first_category_name":"传统滋补营养品","deal_gmv":191.0,"first_file_id":"spectrum/1040g0k0326kdca8v4c005pib80ehotdqouvlrh0"},{"note_id":"6aedb60f000000000b031d2f","note_type":"1","note_title":"太惊喜！一山一禾两款茶入选小红书特产之夜","author_nickname":"一山一禾","shop_name":"一山一禾旗舰店","second_category_name":"养生茶","first_category_name":"传统滋补营养品","deal_gmv":153.0,"first_file_id":"notes_pre_post/1040g3k03278lhga06a005ngo2vbg8drsnrp331o"},{"note_id":"6ae1c638000000002b01bebb","note_type":"2","note_title":"这茶连喝两个月，不化妆敢原相机自拍了！","author_nickname":"瑶之淘淘","shop_name":"瑶之淘淘的店","second_category_name":"养生茶","first_category_name":"传统滋补营养品","deal_gmv":150.0,"first_file_id":"spectrum/1040g0k0326s5ip06k4005ntfa9908dfj2eacee8"},{"note_id":"6af1b15000000000340178dc","note_type":"1","note_title":"人一旦染上蒲公英抗焱水就像化了妆","author_nickname":"小野养生记","shop_name":"渡野茶记的店","second_category_name":"养生茶","first_category_name":"传统滋补营养品","deal_gmv":55.0,"first_file_id":"1040g008327b9hbepmi305pvq2rqinum4u3e5j3g"},{"note_id":"6afee23a0000000025012e30","note_type":"1","note_title":"连喝2⃣️周抗焱水🙏老妈说：“妮你可以断妆了”","author_nickname":"小野养生记","shop_name":"渡野茶记的店","second_category_name":"养生茶","first_category_name":"传统滋补营养品","deal_gmv":31.0,"first_file_id":"1040g008327oj8romma005pvq2rqinum49sh7bt8"},{"note_id":"6ae6ebd300000000230120d6","note_type":"1","note_title":"又到了喝苹果热橙茶的季节🍎。。。","author_nickname":"朝莳｜朴食之所","shop_name":"朝莳的店","second_category_name":"养生茶","first_category_name":"传统滋补营养品","deal_gmv":8.0,"first_file_id":"notes_pre_post/1040g3k8327159t4bng8g5pan1avi5phnk9a21bo"}],"all":[{"note_id":"6adcb303000000002c035fa5","note_type":"2","note_title":"双十一购物狂欢节！马头岩💰9付邮直接喝","author_nickname":"山中佳茗茶坊","shop_name":"山中佳茗茶坊的店","second_category_name":"乌龙茶","first_category_name":"茶","deal_gmv":387.0,"first_file_id":"1040g2sg326n6tadq58eg4a5iep5etcarr6u3n08","tab_key":"tea"},{"note_id":"6ae06be60000000027022266","note_type":"2","note_title":"后宫争宠的秘密原来是它！！！！","author_nickname":"向往一杯","shop_name":"向往一杯的店","second_category_name":"代用/花草/水果/再加工茶","first_category_name":"茶","deal_gmv":387.0,"first_file_id":"1040g008326qdm6j74a405pvrh1a1jv4qveg7ac0","tab_key":"tea"},{"note_id":"6aec62e7000000000b023387","note_type":"2","note_title":"雪片双十一回归，错过等一年","author_nickname":"颐之","shop_name":"颐之的店","second_category_name":"乌龙茶","first_category_name":"茶","deal_gmv":385.0,"first_file_id":"spectrum/1040g34o3276gs7tc6a105o9obb40j9i38j5caig","tab_key":"tea"},{"note_id":"6adc747a00000000320175e1","note_type":"1","note_title":"如果你舌头也这样，都直接去喝！","author_nickname":"等一个晴天","shop_name":"姮好优选的店","second_category_name":"养生茶","first_category_name":"传统滋补营养品","deal_gmv":385.0,"first_file_id":"notes_pre_post/1040g3k8326u9j0tdm6e05q8ap4qcj3epvgl0mj0","tab_key":"herbal"},{"note_id":"6ad86fb3000000002403d38c","note_type":"1","note_title":"别问双十一买什么❗️6款滇红试饮先试再说","author_nickname":"凤牌 茶叶","shop_name":"凤牌 茶叶旗舰店","second_category_name":"红茶","first_category_name":"茶","deal_gmv":369.0,"first_file_id":"spectrum/1040g0k0326j1oo0bkc00445bl53rem775ljcr60","tab_key":"tea"},{"note_id":"6af15dba00000000350224b5","note_type":"2","note_title":"双十一的三宝扎，最后两天，品质好，价优！","author_nickname":"梁小姐","shop_name":"梁小姐的店","second_category_name":"代用/花草/水果/再加工茶","first_category_name":"茶","deal_gmv":362.0,"first_file_id":"1040g008327b68u3670104a682jtm38v8q8uhnfo","tab_key":"tea"},{"note_id":"6adca739000000003102c2e9","note_type":"2","note_title":"断片性价比更高，只是翻晒断了而已，价格美丽","author_nickname":"小影","shop_name":"小影的店","second_category_name":"代用/花草/水果/再加工茶","first_category_name":"茶","deal_gmv":362.0,"first_file_id":"1040g008326m20atb4c0g49pk14sujq83aga76bo","tab_key":"tea"},{"note_id":"6ad5937200000000310010e3","note_type":"1","note_title":"这个钛杯也太好用了！仅限双十一！199💰","author_nickname":"几澄","shop_name":"几澄旗舰店","second_category_name":"黑茶","first_category_name":"茶","deal_gmv":361.0,"first_file_id":"notes_pre_post/1040g3k0326g8enb0l6005o0vqhs09fpbl4jp7v8","tab_key":"tea"},{"note_id":"6aedc088000000002b01cb11","note_type":"1","note_title":"双十一囤养生茶，这一盒尝遍市面大热配方！","author_nickname":"时之令|茶掌柜","shop_name":"时之令的店","second_category_name":"养生茶","first_category_name":"传统滋补营养品","deal_gmv":356.0,"first_file_id":"notes_pre_post/1040g3k03277rm1k87g3g5qh0qf60g900avhtha8","tab_key":"herbal"},{"note_id":"6aef2cde000000001200ad76","note_type":"1","note_title":"双十一活动🔥💰49武夷岩茶任选6款大分量！","author_nickname":"御涧青山茶坊","shop_name":"御涧青山茶坊的店","second_category_name":"乌龙茶","first_category_name":"茶","deal_gmv":352.0,"first_file_id":"notes_pre_post/1040g3k032798c8o0n0005n1kapr185uj51f3d20","tab_key":"tea"},{"note_id":"6adad22f000000002d006e20","note_type":"1","note_title":"岩茶有奖竞猜🧧福利不用等到双11","author_nickname":"风岩风语","shop_name":"风岩风语的店","second_category_name":"乌龙茶","first_category_name":"茶","deal_gmv":347.0,"first_file_id":"notes_pre_post/1040g3k8326lanrqc44a04a6nv8ie62v98vif5j0","tab_key":"tea"},{"note_id":"6aedeec9000000002a0107f6","note_type":"2","note_title":"是买茶清单，也是年度工作汇报！","author_nickname":"blu在喝茶","shop_name":"雲鹤黄茶的店","second_category_name":"黄茶","first_category_name":"茶","deal_gmv":347.0,"first_file_id":"spectrum/1040g0k0327813ceu6c0040p31fkl4iqnocfn3fg","tab_key":"tea"},{"note_id":"6ad1ba40000000001a027d66","note_type":"2","note_title":"上架仅10天🔥被疯狂囤货，酸甜界天花板","author_nickname":"乐尔茶彼","shop_name":"乐尔茶彼的店","second_category_name":"养生茶","first_category_name":"传统滋补营养品","deal_gmv":342.0,"first_file_id":"1040g2sg326cftdnol67g5o9n4ol0jpiaesn42po","tab_key":"herbal"},{"note_id":"6aeda95b0000000028020a8c","note_type":"2","note_title":"双十一这样买冷泡茶不烧心🫰🏻拍1发17","author_nickname":"乐品乐茶LeTea","shop_name":"乐品乐茶旗舰店","second_category_name":"代用/花草/水果/再加工茶","first_category_name":"茶","deal_gmv":335.0,"first_file_id":"spectrum/1040g0k03277oqmb3me005qh6dpui1502ke8n1qo","tab_key":"tea"},{"note_id":"6ad20394000000001b03069c","note_type":"2","note_title":"双11骨折好价！上新囤茶清单","author_nickname":"醒醒来喝茶","shop_name":"醒醒来喝茶的店","second_category_name":"红茶","first_category_name":"茶","deal_gmv":334.0,"first_file_id":"1040g008326coummj50004a4r3pifngu7imfuppg","tab_key":"tea"},{"note_id":"6af160be000000003601368a","note_type":"1","note_title":"一味秋 双十一福利价 高级桂花红茶","author_nickname":"二蛋Tea","shop_name":"二蛋Tea的店","second_category_name":"代用/花草/水果/再加工茶","first_category_name":"茶","deal_gmv":330.0,"first_file_id":"notes_pre_post/1040g3k0327b4d89176005ofq67ek1jc2inc53so","tab_key":"tea"},{"note_id":"6acee07a000000001a02022e","note_type":"2","note_title":"今年双十一的引流款陈皮，不赚钱，只引流","author_nickname":"小影","shop_name":"小影的店","second_category_name":"代用/花草/水果/再加工茶","first_category_name":"茶","deal_gmv":326.0,"first_file_id":"1040g0083268pfs6i4c0049pk14sujq83edok3b8","tab_key":"tea"},{"note_id":"6aca2e3b00000000010093a6","note_type":"2","note_title":"双11大促首场！看看都有哪些好喝又好玩的茶","author_nickname":"皮皮滴的宝藏茶","shop_name":"皮皮滴的宝藏茶的店","second_category_name":"白茶","first_category_name":"茶","deal_gmv":325.0,"first_file_id":"1040g00832651bi3qke305ohulic8c9mtadtg1no","tab_key":"tea"},{"note_id":"6ae474dc0000000006021a9a","note_type":"2","note_title":"一支中国红 | 三种风味表达","author_nickname":"藏兜里","shop_name":"藏兜里的店","second_category_name":"红茶","first_category_name":"茶","deal_gmv":321.0,"first_file_id":"spectrum/1040g0k0326upfc0lmc005nlg6h1083pnquk4hug","tab_key":"tea"},{"note_id":"6acc39b20000000014032936","note_type":"1","note_title":"双十一必囤！Whittard茶叶低至55折‼️","author_nickname":"WHITTARD","shop_name":"WHITTARD的店","second_category_name":"红茶","first_category_name":"茶","deal_gmv":319.0,"first_file_id":"1040g00832673kqf2l0005pooj3bne3t0s6bddso","tab_key":"tea"},{"note_id":"6ace215e000000001402d65b","note_type":"2","note_title":"双11好茶抢先看！惊喜层层加码！","author_nickname":"醒醒来喝茶","shop_name":"醒醒来喝茶的店","second_category_name":"乌龙茶","first_category_name":"茶","deal_gmv":318.0,"first_file_id":"1040g0083268vhkvt4q004a4r3pifngu75ot9bqg","tab_key":"tea"},{"note_id":"6ae17e0500000000270221d0","note_type":"2","note_title":"今年双十一的引流款，不计成本，只为流量","author_nickname":"小影","shop_name":"小影的店","second_category_name":"代用/花草/水果/再加工茶","first_category_name":"茶","deal_gmv":317.0,"first_file_id":"1040g008326rsnjlj440049pk14sujq8358ldtco","tab_key":"tea"},{"note_id":"6ae1f582000000002802e7d0","note_type":"2","note_title":"秋燥口干｜帮孩子养足津液才管用","author_nickname":"阿柚","shop_name":"二十四食养的店","second_category_name":"代用/花草/水果/再加工茶","first_category_name":"茶","deal_gmv":299.0,"first_file_id":"1040g2sg326sbe93e50e05qb79e6to29bd7nljoo","tab_key":"tea"},{"note_id":"6af29f4c000000001b01f6df","note_type":"1","note_title":"梅核气，喝21天化橘红茶真🐮","author_nickname":"余生","shop_name":"谯草阁的店","second_category_name":"代用/花草/水果/再加工茶","first_category_name":"茶","deal_gmv":298.0,"first_file_id":"notes_pre_post/1040g3k0327ck2s8vmi705o7ttqvg95fdcrqsasg","tab_key":"tea"},{"note_id":"6ad222580000000015010010","note_type":"1","note_title":"终于懂了！苹果黄芪水，气色是日常养出来的","author_nickname":"骄慕","shop_name":"骄慕旗舰店","second_category_name":"养生茶","first_category_name":"传统滋补营养品","deal_gmv":293.0,"first_file_id":"spectrum/1040g0k0326css1454a005o5gdcf08iqvars3u1o","tab_key":"herbal"},{"note_id":"6ac9e2bd000000001801be47","note_type":"1","note_title":" 口粮茶六堡茶遇11.11大促，性价比高上天","author_nickname":"茶小六日常分享","shop_name":"入行十年的茶小六的店","second_category_name":"黑茶","first_category_name":"茶","deal_gmv":285.0,"first_file_id":"notes_pre_post/1040g3k03264r5glekq005o6el0c09c1jh4jt6r8","tab_key":"tea"},{"note_id":"6ae48abf000000002702de9f","note_type":"2","note_title":"这个价买到这些茶太值啦！双11囤茶不发愁！","author_nickname":"茶茶有道理","shop_name":"茶茶有道理的店","second_category_name":"代用/花草/水果/再加工茶","first_category_name":"茶","deal_gmv":274.0,"first_file_id":"1040g008326uru8ebn80048brhgvh5t6rfe7qssg","tab_key":"tea"},{"note_id":"6adc8962000000003300b3bb","note_type":"1","note_title":"头采银针的第六年 老茶也有口粮价","author_nickname":"今朝茶集Catch","shop_name":"今朝茶集Catch的店","second_category_name":"白茶","first_category_name":"茶","deal_gmv":274.0,"first_file_id":"notes_pre_post/1040g3k0326n0d6e546505osolj39t16s536ti90","tab_key":"tea"},{"note_id":"6ae04e68000000001500ad5b","note_type":"1","note_title":"不知春斋双十一囤茶季，明日正式开启！","author_nickname":"草木君不知春斋","shop_name":"草木君不知春斋旗舰店","second_category_name":"乌龙茶","first_category_name":"茶","deal_gmv":261.0,"first_file_id":"notes_pre_post/1040g3k0326qnpanq4c704a6s2oq6nlug5r78d9o","tab_key":"tea"},{"note_id":"6ad0c7bb000000001c01fb40","note_type":"2","note_title":"这个双11我强的可怕！芋泥熟茶！你敢信？？？","author_nickname":"皮皮滴的宝藏茶","shop_name":"皮皮滴的宝藏茶的店","second_category_name":"普洱","first_category_name":"茶","deal_gmv":258.0,"first_file_id":"1040g008326cohbshke105ohulic8c9mtnll6rto","tab_key":"tea"},{"note_id":"6acc96a20000000018038f14","note_type":"2","note_title":"我的第一个六堡专场，中茶来了！","author_nickname":"blu在喝茶","shop_name":"中茶旗舰店","second_category_name":"黑茶","first_category_name":"茶","deal_gmv":254.0,"first_file_id":"spectrum/1040g0k03267f85s9440040p31fkl4iqnjq7lp0g","tab_key":"tea"},{"note_id":"6ae2eb8c000000001d00162c","note_type":"1","note_title":"天青色焖茶壶少量补货，速来❗️❗️❗️","author_nickname":"Ucha好喝日记","shop_name":"Ucha的店","second_category_name":"其他茶叶","first_category_name":"茶","deal_gmv":243.0,"first_file_id":"notes_pre_post/1040g3k0326t973ogl0005ob2eik7v0u0usat5u8","tab_key":"tea"},{"note_id":"6aed494e0000000024030dbb","note_type":"1","note_title":"就也挺突然的，双11黑巧卖光啦🥲","author_nickname":"几澄","shop_name":"几澄旗舰店","second_category_name":"白茶","first_category_name":"茶","deal_gmv":240.0,"first_file_id":"notes_pre_post/1040g3k03277ddcea7g005o0vqhs09fpbvp3dtp0","tab_key":"tea"},{"note_id":"6aeaad5f000000000602e653","note_type":"1","note_title":"苹果🍎烤了个冬瓜！！台湾特色风味","author_nickname":"向往一杯","shop_name":"向往一杯的店","second_category_name":"代用/花草/水果/再加工茶","first_category_name":"茶","deal_gmv":237.0,"first_file_id":"1040g0083274ouhg86i005pvrh1a1jv4q52u8kf0","tab_key":"tea"},{"note_id":"6ae082290000000020008316","note_type":"2","note_title":"如何一次性挑好六堡茶？双十一活动来咯！","author_nickname":"菁的茶世界","shop_name":"菁的茶世界的店","second_category_name":"黑茶","first_category_name":"茶","deal_gmv":233.0,"first_file_id":"1040g008326qu0b0cl00049n6c15du12ldtqfabo","tab_key":"tea"},{"note_id":"6ad0922d000000001500301a","note_type":"2","note_title":"双11必囤的甜橙茶包！一天喝多十几杯水！","author_nickname":"CHALI阿茶","shop_name":"CHALI旗舰店","second_category_name":"代用/花草/水果/再加工茶","first_category_name":"茶","deal_gmv":228.0,"first_file_id":"1040g008326bc8qtf4e005p4h1qfn5884i30hado","tab_key":"tea"},{"note_id":"6aec278e000000000e00e858","note_type":"1","note_title":"当我把早餐冰黑咖盖成热茶…","author_nickname":"Ucha好喝日记","shop_name":"Ucha的店","second_category_name":"其他茶叶","first_category_name":"茶","deal_gmv":228.0,"first_file_id":"notes_pre_post/1040g3k03276klq2fng005ob2eik7v0u0119o9a8","tab_key":"tea"},{"note_id":"6ae440d0000000002500b607","note_type":"2","note_title":"蜜兰香的天花板，大庵古茶园双11捡漏福利！","author_nickname":"翔说茶（见晚茶业）","shop_name":"翔说茶（见晚茶业）的店","second_category_name":"乌龙茶","first_category_name":"茶","deal_gmv":221.0,"first_file_id":"spectrum/1040g34o326uivkqcmg1g5oncfjqnjqeirao8feg","tab_key":"tea"},{"note_id":"6adaf8f10000000033029955","note_type":"2","note_title":"双十一购物车，这组7572是熟茶的\"划算担当\"","author_nickname":"大益茶叶","shop_name":"大益茶旗舰店","second_category_name":"普洱","first_category_name":"茶","deal_gmv":214.0,"first_file_id":"spectrum/1040g0k0326lh2g7l4c005p96f2pajeptm63qb1o","tab_key":"tea"},{"note_id":"6adaf9340000000031037fc7","note_type":"2","note_title":"双十一囤口粮，两饼才是会算账的选择","author_nickname":"大益茶叶","shop_name":"大益茶旗舰店","second_category_name":"普洱","first_category_name":"茶","deal_gmv":213.0,"first_file_id":"spectrum/1040g34o326lh4l0a44105p96f2pajeptce96300","tab_key":"tea"},{"note_id":"6ad595f00000000028026675","note_type":"1","note_title":"双11茶礼清单｜给🛒加点云南风味","author_nickname":"上山喝茶","shop_name":"上山喝茶旗舰店","second_category_name":"多品种茶叶礼盒","first_category_name":"茶","deal_gmv":210.0,"first_file_id":"spectrum/1040g34o326g84bg34a6g5ob3l2n0kvv2ttmc348","tab_key":"tea"},{"note_id":"6af312050000000026025ea6","note_type":"1","note_title":"为啥一喝蒲公英茶，内🔥熱就从88%到18%了","author_nickname":"渡野食养记","shop_name":"渡野茶记的店","second_category_name":"养生茶","first_category_name":"传统滋补营养品","deal_gmv":205.0,"first_file_id":"1040g008327cf7ici6e405qn9fvq18m018bq5qkg","tab_key":"herbal"},{"note_id":"6aeda189000000002b01d70b","note_type":"1","note_title":"双十一买一送一来咯~","author_nickname":"谢谢茶器","shop_name":"谢谢茶器的店","second_category_name":"乌龙茶","first_category_name":"茶","deal_gmv":202.0,"first_file_id":"notes_pre_post/1040g3k83277n9jiqng7049cguct8lktm9enmlpg","tab_key":"tea"},{"note_id":"6af30cb3000000002b02b752","note_type":"2","note_title":"双十一倒计时⏰ 99元一整套老白茶龙珠+焖壶","author_nickname":"啊徽接班记(福鼎白茶源头厂家)","shop_name":"啊徽接班记(福鼎白茶源头厂家)的店","second_category_name":"白茶","first_category_name":"茶","deal_gmv":199.0,"first_file_id":"1040g008327d0i50a78005ok90onoc6oppaf4e2g","tab_key":"tea"},{"note_id":"6add794a000000003301cca5","note_type":"2","note_title":"董宇辉推荐的茉莉花茶，茶香四溢唇齿留香","author_nickname":"辉的严选","shop_name":"澜蓝好味道零食的店","second_category_name":"代用/花草/水果/再加工茶","first_category_name":"茶","deal_gmv":198.0,"first_file_id":"1040g008326nuujhclq6g5pn4vnf2ufrr7j6el40","tab_key":"tea"},{"note_id":"6ac364ce0000000018005f18","note_type":"1","note_title":"后悔没早知道这个山楂陈皮水🍃太夯了吧","author_nickname":"秋秋爱喝茶","shop_name":"二十四食养的店","second_category_name":"代用/花草/水果/再加工茶","first_category_name":"茶","deal_gmv":197.0,"first_file_id":"1040g008325ucndnskq005q3r2eknato8adqih5g","tab_key":"tea"},{"note_id":"6acce4e4000000001801082c","note_type":"1","note_title":"天天煮玉竹生津水，娃内熱🥵慢慢消了","author_nickname":"清润食补日记","shop_name":"二十四食养的店","second_category_name":"代用/花草/水果/再加工茶","first_category_name":"茶","deal_gmv":196.0,"first_file_id":"notes_pre_post/1040g3k03267p5r7rl0005q4ut18m9m89qd5ra10","tab_key":"tea"},{"note_id":"6af0995a000000002b0385b5","note_type":"1","note_title":"双十一收官｜30年枞炭焙鸭屎香奶花，很值得！","author_nickname":"南旗茶叶","shop_name":"南旗茶叶旗舰店","second_category_name":"乌龙茶","first_category_name":"茶","deal_gmv":192.0,"first_file_id":"notes_pre_post/1040g3k0327ajobrf6c0g5og0edok10modc6d2ug","tab_key":"tea"},{"note_id":"6ad9d4fe000000002c015c4b","note_type":"1","note_title":"🌿新品揭秘｜透，让素颜的底气满满撑起来","author_nickname":"南京中医药大学科技园","shop_name":"南京中医药大学科技园旗舰店","second_category_name":"养生茶","first_category_name":"传统滋补营养品","deal_gmv":191.0,"first_file_id":"spectrum/1040g0k0326kdca8v4c005pib80ehotdqouvlrh0","tab_key":"herbal"},{"note_id":"6adf28800000000018006a47","note_type":"2","note_title":"买茶送的纯钛杯太值了❗钛杯焖茶真好喝❗","author_nickname":"陆北茗","shop_name":"陆北茗的店","second_category_name":"白茶","first_category_name":"茶","deal_gmv":178.0,"first_file_id":"1040g008326phfqhu5q5g5p07dg7jheb7rj4e5r8","tab_key":"tea"},{"note_id":"6ad069fc000000001c02f383","note_type":"1","note_title":"南食召双11 | 从本真好味备起，让丰盛先来","author_nickname":"南食召","shop_name":"南食召食品旗舰店","second_category_name":"代用/花草/水果/再加工茶","first_category_name":"茶","deal_gmv":176.0,"first_file_id":"spectrum/1040g34o326b5buot46105pbahpqo6ag7m4pm6hg","tab_key":"tea"},{"note_id":"6ae33678000000000f024981","note_type":"2","note_title":"抄作业❗️看看茶友们双11都买了哪些宝贝！ 😇","author_nickname":"皮皮滴的宝藏茶","shop_name":"皮皮滴的宝藏茶的店","second_category_name":"普洱","first_category_name":"茶","deal_gmv":166.0,"first_file_id":"1040g2sg326tiatv850e05ohulic8c9mtjfnoh5g","tab_key":"tea"},{"note_id":"6ac9af5a000000001b01ff92","note_type":"1","note_title":"高端老六堡茶遇上双11大促！价格也可爱～","author_nickname":"入行十年的茶小六","shop_name":"入行十年的茶小六的店","second_category_name":"黑茶","first_category_name":"茶","deal_gmv":166.0,"first_file_id":"notes_pre_post/1040g3k83264krtcal6004a63pufpie5lmj26338","tab_key":"tea"},{"note_id":"6aeb28a0000000000402f26b","note_type":"2","note_title":"车间实拍｜酸枣仁熟茶，破壁才好出养分✨🌙","author_nickname":"皮皮滴的宝藏茶","shop_name":"皮皮滴的宝藏茶的店","second_category_name":"代用/花草/水果/再加工茶","first_category_name":"茶","deal_gmv":165.0,"first_file_id":"1040g2sg3275ap69rn6605ohulic8c9mtqab0q5g","tab_key":"tea"},{"note_id":"6b12e5d0000000001b02ae72","note_type":"2","note_title":"宇辉双十一推荐新会陈皮","author_nickname":"与辉相伴","shop_name":"鹿恰商贸行的店","second_category_name":"代用/花草/水果/再加工茶","first_category_name":"茶","deal_gmv":160.0,"first_file_id":"1040g2sg328c4on23n8k05pp9nhq085hqv2v7uh0","tab_key":"tea"},{"note_id":"6adb45d0000000002b00c6fb","note_type":"1","note_title":"终于和慢性咽炎和解了！","author_nickname":"余生","shop_name":"谯草阁的店","second_category_name":"代用/花草/水果/再加工茶","first_category_name":"茶","deal_gmv":159.0,"first_file_id":"notes_pre_post/1040g3k0326lqfm5kka005o7ttqvg95fd56huaig","tab_key":"tea"},{"note_id":"6aedb60f000000000b031d2f","note_type":"1","note_title":"太惊喜！一山一禾两款茶入选小红书特产之夜","author_nickname":"一山一禾","shop_name":"一山一禾旗舰店","second_category_name":"养生茶","first_category_name":"传统滋补营养品","deal_gmv":153.0,"first_file_id":"notes_pre_post/1040g3k03278lhga06a005ngo2vbg8drsnrp331o","tab_key":"herbal"},{"note_id":"6ac9deba000000001a028af4","note_type":"1","note_title":"听劝！喝滇红茶买凤牌的试饮","author_nickname":"凤牌 茶叶","shop_name":"凤牌 茶叶旗舰店","second_category_name":"红茶","first_category_name":"茶","deal_gmv":152.0,"first_file_id":"spectrum/1040g0k03264qggeh4400445bl53rem77rtgprr8","tab_key":"tea"},{"note_id":"6ae1c638000000002b01bebb","note_type":"2","note_title":"这茶连喝两个月，不化妆敢原相机自拍了！","author_nickname":"瑶之淘淘","shop_name":"瑶之淘淘的店","second_category_name":"养生茶","first_category_name":"传统滋补营养品","deal_gmv":150.0,"first_file_id":"spectrum/1040g0k0326s5ip06k4005ntfa9908dfj2eacee8","tab_key":"herbal"},{"note_id":"6ae84c09000000001a015a4c","note_type":"1","note_title":"六堡茶中的爱马仕！喝一口就沦陷～","author_nickname":"入行十年的茶小六","shop_name":"入行十年的茶小六的店","second_category_name":"黑茶","first_category_name":"茶","deal_gmv":149.0,"first_file_id":"1040g0083272hgm6n786g4a63pufpie5lir51580","tab_key":"tea"},{"note_id":"6af3c4a7000000002b027ade","note_type":"2","note_title":"超值捡漏款，白水铁观音上架","author_nickname":"翔说茶（见晚茶业）","shop_name":"翔说茶（见晚茶业）的店","second_category_name":"乌龙茶","first_category_name":"茶","deal_gmv":148.0,"first_file_id":"spectrum/1040g34o327dnuhubmg105oncfjqnjqei1rotidg","tab_key":"tea"},{"note_id":"6ae31b02000000001a0160ba","note_type":"2","note_title":"双十一引流款，东甲狗腩大红，一眼爱上❤️","author_nickname":"梁小姐","shop_name":"梁小姐的店","second_category_name":"代用/花草/水果/再加工茶","first_category_name":"茶","deal_gmv":146.0,"first_file_id":"1040g2sg326tf77r7kqs04a682jtm38v8oga9jr8","tab_key":"tea"},{"note_id":"6af185a6000000002c01673d","note_type":"1","note_title":"气道高敏老ke嗽，多喝罗汉果橘红茶","author_nickname":"养生少女悦悦","shop_name":"胖大姐食记的店","second_category_name":"代用/花草/水果/再加工茶","first_category_name":"茶","deal_gmv":143.0,"first_file_id":"1040g008327bhpja8n8005qlbktrkob00nsus6d8","tab_key":"tea"},{"note_id":"6af5751d000000001b01c464","note_type":"2","note_title":"单丛茶王冠军，堪称茶界“劳斯莱斯“","author_nickname":"翔说茶（见晚茶业）","shop_name":"翔说茶（见晚茶业）的店","second_category_name":"乌龙茶","first_category_name":"茶","deal_gmv":131.0,"first_file_id":"spectrum/1040g34o327fcnao5me105oncfjqnjqei8dtl540","tab_key":"tea"},{"note_id":"6aefbbae000000000e00ebe7","note_type":"2","note_title":"曦瓜350品鉴装，活动到双十一结束。","author_nickname":"岩茶阿闽","shop_name":"岩茶阿闽的店","second_category_name":"乌龙茶","first_category_name":"茶","deal_gmv":121.0,"first_file_id":"1040g0083279pog91ng004ab8dttb8n1srhucqe8","tab_key":"tea"},{"note_id":"6ad20c47000000001402df80","note_type":"1","note_title":"双十一活动来啦❗买茶送钛杯！","author_nickname":"陆北茗","shop_name":"陆北茗的店","second_category_name":"白茶","first_category_name":"茶","deal_gmv":116.0,"first_file_id":"1040g008326cq7cm85g6g5p07dg7jheb7dvbvr50","tab_key":"tea"},{"note_id":"6ae7d2ea0000000016018e33","note_type":"1","note_title":"这片古树一年只出200斤紫芽茶，卖完真没了","author_nickname":"青与茶","shop_name":"青与茶的店","second_category_name":"白茶","first_category_name":"茶","deal_gmv":113.0,"first_file_id":"notes_pre_post/1040g3k032722jugc76005p2rkl4aagdb3itgpu8","tab_key":"tea"},{"note_id":"6acdc4fc000000001c02e72a","note_type":"2","note_title":"年度福利｜福袋到底有什么‼️（通俗易懂版）","author_nickname":"drink木马逐风","shop_name":"木马逐风旗舰店","second_category_name":"代用/花草/水果/再加工茶","first_category_name":"茶","deal_gmv":111.0,"first_file_id":"1040g00832722bm6ln6005o5q33kg8pm4gf9rilo","tab_key":"tea"},{"note_id":"6adb4f6800000000330184fb","note_type":"2","note_title":"双十一活动狗腩大红皮，深买且珍惜系列！","author_nickname":"梁小姐","shop_name":"梁小姐的店","second_category_name":"代用/花草/水果/再加工茶","first_category_name":"茶","deal_gmv":106.0,"first_file_id":"1040g2sg326lrk04rkq704a682jtm38v80v83sco","tab_key":"tea"},{"note_id":"6ae9a989000000001a024737","note_type":"2","note_title":"双十一引流狗腩大红，且买且珍惜！","author_nickname":"梁小姐","shop_name":"梁小姐的店","second_category_name":"代用/花草/水果/再加工茶","first_category_name":"茶","deal_gmv":105.0,"first_file_id":"1040g0083273qaaem760g4a682jtm38v88h6knc0","tab_key":"tea"},{"note_id":"6af68886000000002b03b960","note_type":"1","note_title":"罗汉果＋化橘红对慢性咽焱太友好","author_nickname":"秃头少女","shop_name":"谯草阁的店","second_category_name":"代用/花草/水果/再加工茶","first_category_name":"茶","deal_gmv":98.0,"first_file_id":"1040g008327f7p3lb6e605q475iv3dmf1cuondo0","tab_key":"tea"},{"note_id":"6ae9af390000000016012c46","note_type":"1","note_title":"有痰黏喉咙，咳不出咽不下，化橘红泡水多喝","author_nickname":"秃头少女","shop_name":"谯草阁的店","second_category_name":"代用/花草/水果/再加工茶","first_category_name":"茶","deal_gmv":87.0,"first_file_id":"1040g0083273sqoscmad05q475iv3dmf10fg8ct8","tab_key":"tea"},{"note_id":"6afa6d1d000000001b01ea25","note_type":"1","note_title":"入冬后，咽焱体质建议人手一杯🍵","author_nickname":"余生","shop_name":"谯草阁的店","second_category_name":"代用/花草/水果/再加工茶","first_category_name":"茶","deal_gmv":83.0,"first_file_id":"notes_pre_post/1040g3k8327k7um31ma8g5o7ttqvg95fd8a0oq5g","tab_key":"tea"},{"note_id":"6b059d41000000002303c126","note_type":"2","note_title":"答应我！想喝茶又怕睡不着的都去试试这个！！","author_nickname":"皮皮滴的宝藏茶","shop_name":"皮皮滴的宝藏茶的店","second_category_name":"代用/花草/水果/再加工茶","first_category_name":"茶","deal_gmv":79.0,"first_file_id":"1040g008327v4v82jmq0g5ohulic8c9mtdo6tu3o","tab_key":"tea"},{"note_id":"6aedb9a20000000012018ba6","note_type":"1","note_title":"二代狮头黄栀香 ｜ 如坠栀子花海","author_nickname":"颐之","shop_name":"颐之的店","second_category_name":"乌龙茶","first_category_name":"茶","deal_gmv":78.0,"first_file_id":"spectrum/1040g34o3277r04h9mac05o9obb40j9i3m2q4778","tab_key":"tea"},{"note_id":"6af3d24b000000002b0295c1","note_type":"2","note_title":"爆款白水铁观音，双11活动捡漏价安排","author_nickname":"翔说茶（见晚茶业）","shop_name":"翔说茶（见晚茶业）的店","second_category_name":"乌龙茶","first_category_name":"茶","deal_gmv":76.0,"first_file_id":"spectrum/1040g34o327dphasv6a105oncfjqnjqeidtbjsl0","tab_key":"tea"},{"note_id":"6b0feb49000000001f034eae","note_type":"2","note_title":"双十一返场，三宝扎，有它在妈妈不怕我上火","author_nickname":"梁小姐","shop_name":"梁小姐的店","second_category_name":"代用/花草/水果/再加工茶","first_category_name":"茶","deal_gmv":69.0,"first_file_id":"1040g2sg32897kfj876e04a682jtm38v8r7um2lo","tab_key":"tea"},{"note_id":"6af69b81000000001803b10d","note_type":"1","note_title":"慢性咽焱，化橘红➕罗汉果真的有用❗","author_nickname":"努力的打工人","shop_name":"谯草阁的店","second_category_name":"代用/花草/水果/再加工茶","first_category_name":"茶","deal_gmv":69.0,"first_file_id":"1040g2sg327geqm2d6q3g5q475jq6ra7hmgqkcng","tab_key":"tea"},{"note_id":"6af3e620000000002a029d87","note_type":"1","note_title":"也就喝了15天橘红➕罗汉，喉黏🥵居然不见","author_nickname":"努力的打工人","shop_name":"谯草阁的店","second_category_name":"代用/花草/水果/再加工茶","first_category_name":"茶","deal_gmv":68.0,"first_file_id":"1040g008327cnrhm1762g5q475jq6ra7hfbto230","tab_key":"tea"},{"note_id":"6ae2db84000000003b005ce3","note_type":"1","note_title":"朝花夕拾的兰花香，一试便知！","author_nickname":"草木君不知春斋","shop_name":"草木君不知春斋旗舰店","second_category_name":"乌龙茶","first_category_name":"茶","deal_gmv":67.0,"first_file_id":"1040g2sg326t7gi4nka704a6s2oq6nluge5fcv0o","tab_key":"tea"},{"note_id":"6ad201b6000000001a0291d8","note_type":"2","note_title":"嚯❗️丁工双十一囤茶攻略，怎么买更划算","author_nickname":"丁工茶记","shop_name":"丁工茶记旗舰店","second_category_name":"代用/花草/水果/再加工茶","first_category_name":"茶","deal_gmv":66.0,"first_file_id":"spectrum/1040g0k0326cou3t046005n2pj9e7clo8709atno","tab_key":"tea"},{"note_id":"6b07d0730000000018025bbf","note_type":"2","note_title":"双十一的返场款，东甲狗腩大红，美美哒","author_nickname":"梁小姐","shop_name":"梁小姐的店","second_category_name":"代用/花草/水果/再加工茶","first_category_name":"茶","deal_gmv":63.0,"first_file_id":"1040g2sg3281acmb670704a682jtm38v81hik1oo","tab_key":"tea"},{"note_id":"6adb5271000000002c01158a","note_type":"2","note_title":"这么特别的桂花茶又来啦！！！！","author_nickname":"blu在喝茶","shop_name":"雲鹤黄茶的店","second_category_name":"黄茶","first_category_name":"茶","deal_gmv":58.0,"first_file_id":"spectrum/1040g0k0326lrlu3e440040p31fkl4iqnrv5ibjo","tab_key":"tea"},{"note_id":"6af1b15000000000340178dc","note_type":"1","note_title":"人一旦染上蒲公英抗焱水就像化了妆","author_nickname":"小野养生记","shop_name":"渡野茶记的店","second_category_name":"养生茶","first_category_name":"传统滋补营养品","deal_gmv":55.0,"first_file_id":"1040g008327b9hbepmi305pvq2rqinum4u3e5j3g","tab_key":"herbal"},{"note_id":"6ad01146000000001402d405","note_type":"2","note_title":"六堡党冲！四款老茶，双11期间价格更可爱","author_nickname":"入行十年的茶小六","shop_name":"入行十年的茶小六的店","second_category_name":"黑茶","first_category_name":"茶","deal_gmv":51.0,"first_file_id":"1040g008326arljrbl65g4a63pufpie5luddm9g0","tab_key":"tea"},{"note_id":"6ae9af890000000003005d9f","note_type":"1","note_title":"反复喉咙咽炎，后悔没早点发现这杯茶！\n","author_nickname":"努力的打工人","shop_name":"谯草阁的店","second_category_name":"代用/花草/水果/再加工茶","first_category_name":"茶","deal_gmv":43.0,"first_file_id":"1040g0083273sstukmq205q475jq6ra7h0rs4cqo","tab_key":"tea"},{"note_id":"6af93229000000002b025dd5","note_type":"1","note_title":"谁懂啊😭！不到30块拿下云南12款顶级风味！","author_nickname":"只喝茶🍃","shop_name":"只喝茶🍃的店","second_category_name":"红茶","first_category_name":"茶","deal_gmv":42.0,"first_file_id":"notes_pre_post/1040g3k0327j1hj6g78005nlgl9rg8aj2jnt2mq8","tab_key":"tea"},{"note_id":"6afee23a0000000025012e30","note_type":"1","note_title":"连喝2⃣️周抗焱水🙏老妈说：“妮你可以断妆了”","author_nickname":"小野养生记","shop_name":"渡野茶记的店","second_category_name":"养生茶","first_category_name":"传统滋补营养品","deal_gmv":31.0,"first_file_id":"1040g008327oj8romma005pvq2rqinum49sh7bt8","tab_key":"herbal"},{"note_id":"6af5a24d000000002303f833","note_type":"2","note_title":"喝福鼎白茶送1.5升钛壶钛杯","author_nickname":"陈小二的茶仓","shop_name":"陈小二的茶仓的店","second_category_name":"代用/花草/水果/再加工茶","first_category_name":"茶","deal_gmv":13.0,"first_file_id":"spectrum/1040g34o327fi8iv96a105p2i88qahdqdb9tka78","tab_key":"tea"},{"note_id":"6ae6e08a0000000019002c80","note_type":"2","note_title":"11.6日钛壶上新，双十一活动组合送“钛壶”","author_nickname":"阿泉的茶","shop_name":"阿泉的茶的店","second_category_name":"绿茶","first_category_name":"茶","deal_gmv":12.0,"first_file_id":"spectrum/1040g0k0327154j4img005p6cmobiov9hsl85cuo","tab_key":"tea"},{"note_id":"6aeed9bb000000000e027b45","note_type":"2","note_title":"老红糖太好喝了，天天复购！双11快结束喽。","author_nickname":"茶东鸽云南古树茶","shop_name":"茶东鸽云南古树茶的店","second_category_name":"普洱","first_category_name":"茶","deal_gmv":11.0,"first_file_id":"1040g2sg3277stb17n6005od9s1mk0of4vmmrct8","tab_key":"tea"},{"note_id":"6af5c696000000002a039f3f","note_type":"2","note_title":"双11茶友复购爆火！适合冬天焖着喝的茶🍵","author_nickname":"皮皮滴的宝藏茶","shop_name":"皮皮滴的宝藏茶的店","second_category_name":"代用/花草/水果/再加工茶","first_category_name":"茶","deal_gmv":8.0,"first_file_id":"1040g2sg327fmefeln0e05ohulic8c9mt82c8910","tab_key":"tea"},{"note_id":"6ae6ebd300000000230120d6","note_type":"1","note_title":"又到了喝苹果热橙茶的季节🍎。。。","author_nickname":"朝莳｜朴食之所","shop_name":"朝莳的店","second_category_name":"养生茶","first_category_name":"传统滋补营养品","deal_gmv":8.0,"first_file_id":"notes_pre_post/1040g3k8327159t4bng8g5pan1avi5phnk9a21bo","tab_key":"herbal"},{"note_id":"6ae47f2c000000000e0259c1","note_type":"2","note_title":"深山古树红茶，一口喝出蜜桃香 ","author_nickname":"鹏哥甄选茶界","shop_name":"鹏哥甄选茶界的店","second_category_name":"红茶","first_category_name":"茶","deal_gmv":4.0,"first_file_id":"spectrum/1040g0k0326uqnffome005q7m1v2ttel3rl7v940","tab_key":"tea"}]};
+const HOT_NOTES = [{"note_id":"6adcb303000000002c035fa5","note_title":"双十一购物狂欢节！马头岩💰9付邮直接喝","note_type":"2","author_nickname":"山中佳茗茶坊","second_category_name":"茶","deal_gmv":387.0,"first_file_id":"1040g2sg326n6tadq58eg4a5iep5etcarr6u3n08"},{"note_id":"6ae06be60000000027022266","note_title":"后宫争宠的秘密原来是它！！！！","note_type":"2","author_nickname":"向往一杯","second_category_name":"茶","deal_gmv":387.0,"first_file_id":"1040g008326qdm6j74a405pvrh1a1jv4qveg7ac0"},{"note_id":"6aec62e7000000000b023387","note_title":"雪片双十一回归，错过等一年","note_type":"2","author_nickname":"颐之","second_category_name":"茶","deal_gmv":385.0,"first_file_id":"spectrum/1040g34o3276gs7tc6a105o9obb40j9i38j5caig"},{"note_id":"6adc747a00000000320175e1","note_title":"如果你舌头也这样，都直接去喝！","note_type":"1","author_nickname":"等一个晴天","second_category_name":"养生茶","deal_gmv":385.0,"first_file_id":"notes_pre_post/1040g3k8326u9j0tdm6e05q8ap4qcj3epvgl0mj0"},{"note_id":"6ad86fb3000000002403d38c","note_title":"别问双十一买什么❗️6款滇红试饮先试再说","note_type":"1","author_nickname":"凤牌 茶叶","second_category_name":"茶","deal_gmv":369.0,"first_file_id":"spectrum/1040g0k0326j1oo0bkc00445bl53rem775ljcr60"},{"note_id":"6af15dba00000000350224b5","note_title":"双十一的三宝扎，最后两天，品质好，价优！","note_type":"2","author_nickname":"梁小姐","second_category_name":"茶","deal_gmv":362.0,"first_file_id":"1040g008327b68u3670104a682jtm38v8q8uhnfo"},{"note_id":"6adca739000000003102c2e9","note_title":"断片性价比更高，只是翻晒断了而已，价格美丽","note_type":"2","author_nickname":"小影","second_category_name":"茶","deal_gmv":362.0,"first_file_id":"1040g008326m20atb4c0g49pk14sujq83aga76bo"},{"note_id":"6ad5937200000000310010e3","note_title":"这个钛杯也太好用了！仅限双十一！199💰","note_type":"1","author_nickname":"几澄","second_category_name":"茶","deal_gmv":361.0,"first_file_id":"notes_pre_post/1040g3k0326g8enb0l6005o0vqhs09fpbl4jp7v8"}];
+const HOT_KEYWORDS = [{"kw":"代用/花草/水果/再加工茶","cur_gmv":1311646},{"kw":"养生茶","cur_gmv":874891},{"kw":"红茶","cur_gmv":262156},{"kw":"乌龙茶","cur_gmv":202480},{"kw":"白茶","cur_gmv":141710},{"kw":"普洱","cur_gmv":134322},{"kw":"黑茶","cur_gmv":116771},{"kw":"绿茶","cur_gmv":45763},{"kw":"其他茶叶","cur_gmv":43990},{"kw":"多品种茶叶礼盒","cur_gmv":8342},{"kw":"黄茶","cur_gmv":3567}];
+const PAGE_SIZE = 24;
+let currentTab = 'all';
+let shownCount = PAGE_SIZE;
+
+const CAT_META = {"tea":["🍵 纯茶","#2f7d5c"],"herbal":["🌿 养生茶饮","#6a994e"]};
+const TAB_NAME_TO_KEY = {"纯茶":"tea","养生茶饮":"herbal"};
+
+function coverFallback(n, cls){
+  const meta = CAT_META[n.tab_key] || ['🛒', '#d0021b'];
+  const grad = 'linear-gradient(135deg,' + meta[1] + '22,' + meta[1] + '55)';
+  return '<div class="' + cls + '" style="background:' + grad + '"><span class="ph-emoji">' + meta[0] + '</span><span class="ph-cat">' + (n.second_category_name || '') + '</span></div>';
+}
+function coverHtml(n, cls){
+  if (n.first_file_id) {
+    const fbData = encodeURIComponent(coverFallback(n, cls));
+    return '<img class="' + cls + '" loading="lazy" data-fb="' + fbData + '" src="https://sns-na-i1.xhscdn.com/' + n.first_file_id + '?imageView2/2/w/540/format/webp" onerror="this.outerHTML = decodeURIComponent(this.dataset.fb)">';
+  }
+  return coverFallback(n, cls);
+}
+function noteUrl(id){ return 'https://www.xiaohongshu.com/discovery/item/' + id; }
+function noteTypeBadge(t){
+  if(String(t) === '2') return '<span class="note-type-badge">▶ 视频</span>';
+  return '<span class="note-type-badge">🖼️ 图文</span>';
+}
+
+// 渲染 Tabs
+const tabsEl = document.getElementById('tabs');
+TAB_CONFIG.forEach((t, idx) => {
+  const b = document.createElement('button');
+  b.className = 'tab-btn' + (idx === 0 ? ' active' : '');
+  b.textContent = t.label;
+  b.dataset.key = t.key;
+  b.onclick = () => switchTab(t.key);
+  tabsEl.appendChild(b);
+});
+
+function switchTab(key){
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.key === key));
+  currentTab = key;
+  shownCount = PAGE_SIZE;
+  renderGrid();
+  window.scrollTo({ top: document.querySelector('.tabs').offsetTop, behavior: 'instant' });
+}
+
+function renderGrid(){
+  const notes = NOTES_BY_TAB[currentTab] || [];
+  const container = document.getElementById('note-grid-container');
+  if (!notes.length){
+    container.innerHTML = '<div class="empty">该类目暂无符合的笔记案例</div>';
+    return;
+  }
+  const visible = notes.slice(0, shownCount);
+  const grid = document.createElement('div');
+  grid.className = 'note-grid';
+  visible.forEach(n => {
+    const card = document.createElement('a');
+    card.className = 'note-card';
+    card.href = noteUrl(n.note_id);
+    card.target = '_blank';
+    card.rel = 'noopener';
+    card.innerHTML =
+      '<div style="position:relative;">' +
+        coverHtml(n, 'note-cover') +
+        noteTypeBadge(n.note_type) +
+      '</div>' +
+      '<div class="note-body">' +
+        '<div class="note-title">' + (n.note_title || '').replace(/</g,'&lt;') + '</div>' +
+        '<div class="note-meta">' +
+          '<span class="author">@' + (n.author_nickname || '匿名') + '</span>' +
+          '<span class="cat-tag">' + (n.second_category_name || '') + '</span>' +
+        '</div>' +
+        '<span class="note-link">查看原文 →</span>' +
+      '</div>';
+    grid.appendChild(card);
+  });
+  container.innerHTML = '';
+  container.appendChild(grid);
+  const moreWrap = document.createElement('div');
+  moreWrap.className = 'load-more-wrap';
+  if (notes.length > shownCount) {
+    const remain = notes.length - shownCount;
+    const nextBatch = Math.min(PAGE_SIZE, remain);
+    moreWrap.innerHTML =
+      '<button class="load-more-btn" id="load-more-btn">⬇ 显示更多 (+' + nextBatch + ')</button>' +
+      '<div class="load-more-hint">已展示 ' + shownCount + ' / ' + notes.length + ' 篇</div>';
+  } else if (notes.length > PAGE_SIZE) {
+    moreWrap.innerHTML = '<div class="load-more-hint">已全部展示完 (' + notes.length + ' 篇)</div>';
+  }
+  container.appendChild(moreWrap);
+  const btn = document.getElementById('load-more-btn');
+  if (btn) {
+    btn.onclick = () => {
+      shownCount += PAGE_SIZE;
+      renderGrid();
+    };
+  }
+}
+
+// 渲染热门类目词（按成交额分级）
+function renderKeywords(){
+  const el = document.getElementById('kw-cloud');
+  if (!HOT_KEYWORDS.length){ el.innerHTML = '<span style="color:#aaa;font-size:12px;">暂无热点词</span>'; return; }
+  HOT_KEYWORDS.slice(0, 16).forEach((k, i) => {
+    let cls = 'kw-chip';
+    if (i < 3) cls += ' up-strong';
+    else if (i < 10) cls += ' up';
+    const chip = document.createElement('span');
+    chip.className = cls;
+    chip.innerHTML = k.kw;
+    el.appendChild(chip);
+  });
+}
+
+// 渲染热点笔记
+function renderHotNotes(){
+  const el = document.getElementById('hot-notes-row');
+  if (!HOT_NOTES.length){ el.innerHTML = '<span style="color:#aaa;font-size:12px;padding:8px;">暂无热点笔记</span>'; return; }
+  HOT_NOTES.slice(0, 10).forEach((n, i) => {
+    const card = document.createElement('a');
+    card.className = 'hot-note-card';
+    card.href = noteUrl(n.note_id);
+    card.target = '_blank';
+    card.rel = 'noopener';
+    const rank = '<span class="hot-rank">' + (i+1) + '</span>';
+    card.innerHTML =
+      coverHtml(n, 'hot-note-cover') +
+      rank +
+      '<div class="hot-note-title">' + (n.note_title || '').replace(/</g,'&lt;') + '</div>';
+    el.appendChild(card);
+  });
+}
+
+renderKeywords();
+renderHotNotes();
+switchTab('all');
+</script>
+</body></html>
