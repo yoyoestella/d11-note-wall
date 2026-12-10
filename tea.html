@@ -5,14 +5,14 @@
 <title>茶叶商品笔记灵感库</title>
 <style>
 :root {
-  --primary: #d0021b;
-  --primary-soft: #fff1f1;
-  --accent: #ff6b6b;
+  --primary: #1f6e54;
+  --primary-soft: #eaf4ef;
+  --accent: #52a37e;
   --bg: #ffffff;
   --bg-soft: #ffffff;
   --text: #1e293b;
   --text-soft: #64748b;
-  --border: #ffe3e3;
+  --border: #dceee4;
   --radius: 12px;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -25,7 +25,7 @@ body { line-height: 1.55; -webkit-font-smoothing: antialiased; }
 .header {
   text-align: center;
   padding: 28px 16px 18px;
-  background: linear-gradient(135deg, #fff1f1 0%, #fffafa 100%);
+  background: linear-gradient(135deg, #eaf4ef 0%, #f7fbf9 100%);
   border-radius: 16px;
   margin-bottom: 16px;
 }
@@ -49,7 +49,7 @@ body { line-height: 1.55; -webkit-font-smoothing: antialiased; }
 
 /* Hot Section */
 .hot-section {
-  background: linear-gradient(135deg, #fff1f1 0%, #fffafa 100%);
+  background: linear-gradient(135deg, #eaf4ef 0%, #f7fbf9 100%);
   border: 1px solid #ffcccc;
   border-radius: var(--radius);
   padding: 18px;
@@ -92,15 +92,15 @@ body { line-height: 1.55; -webkit-font-smoothing: antialiased; }
   color: #555;
   cursor: default;
 }
-.kw-chip.up { border-color: #ff6b6b; color: #d0021b; font-weight: 500; }
-.kw-chip.up-strong { background: #d0021b; color: #fff; border-color: #d0021b; font-weight: 600; }
+.kw-chip.up { border-color: #52a37e; color: #1f6e54; font-weight: 500; }
+.kw-chip.up-strong { background: #1f6e54; color: #fff; border-color: #1f6e54; font-weight: 600; }
 .kw-chip .arrow { font-size: 10px; }
 
 /* 热点笔记榜（横向滚动 + 大卡 + 完整标题） */
 .hot-notes-row { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 8px; scroll-snap-type: x mandatory; }
 .hot-notes-row::-webkit-scrollbar { height: 6px; }
-.hot-notes-row::-webkit-scrollbar-track { background: #ffe3e3; border-radius: 3px; }
-.hot-notes-row::-webkit-scrollbar-thumb { background: #ff6b6b; border-radius: 3px; }
+.hot-notes-row::-webkit-scrollbar-track { background: #dceee4; border-radius: 3px; }
+.hot-notes-row::-webkit-scrollbar-thumb { background: #52a37e; border-radius: 3px; }
 .hot-note-card {
   flex: 0 0 150px;
   scroll-snap-align: start;
@@ -114,7 +114,7 @@ body { line-height: 1.55; -webkit-font-smoothing: antialiased; }
   display: flex;
   flex-direction: column;
 }
-.hot-note-card:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(255,107,53,.15); }
+.hot-note-card:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(31,110,84,.18); }
 .hot-note-cover {
   width: 100%;
   aspect-ratio: 3/4;
@@ -337,7 +337,7 @@ const CAT_META = {"tea":["🍵 纯茶","#2f7d5c"],"herbal":["🌿 养生茶饮",
 const TAB_NAME_TO_KEY = {"纯茶":"tea","养生茶饮":"herbal"};
 
 function coverFallback(n, cls){
-  const meta = CAT_META[n.tab_key] || ['🛒', '#d0021b'];
+  const meta = CAT_META[n.tab_key] || ['🛒', '#1f6e54'];
   const grad = 'linear-gradient(135deg,' + meta[1] + '22,' + meta[1] + '55)';
   return '<div class="' + cls + '" style="background:' + grad + '"><span class="ph-emoji">' + meta[0] + '</span><span class="ph-cat">' + (n.second_category_name || '') + '</span></div>';
 }
